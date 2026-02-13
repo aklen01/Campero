@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Campero - Profesjonalne Camperizacje</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --color-earth: #8B7355;
+            --color-forest: #2D5016;
+            --color-orange: #D2691E;
+            --color-sand: #F5F5DC;
+            --color-dark: #1a1a1a;
+            --color-white: #ffffff;
+            --gradient-hero: linear-gradient(135deg, #2D5016 0%, #8B7355 100%);
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.1);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--color-sand);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.gallery-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-hero);
+            color: var(--color-white);
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -30px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease 0.2s both;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--color-orange);
+            color: var(--color-white);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(210, 105, 30, 0.4);
+            animation: fadeInUp 0.8s ease 0.8s both;
+            border: 2px solid transparent;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(210, 105, 30, 0.6);
+            background: #e67e22;
+        }
+
+        .cta-secondary {
+            background: transparent;
+            border: 2px solid var(--color-white);
+            margin-left: 15px;
+        }
+
+        .cta-secondary:hover {
+            background: var(--color-white);
+            color: var(--color-forest);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--color-forest);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--color-orange);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--color-earth);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #ddd, #eee);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content:;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        .project-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8f5e9 0%, #d7ccc8 100%);
+            color: var(--color-earth);
+            font-weight: 600;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: rgba(210, 105, 30, 0.1);
+            color: var(--color-orange);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .project-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: var(--color-forest);
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .project-features {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .feature-tag {
+            background: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* Glass Effect Gallery Button - Mobile Optimized */
+        .gallery-btn {
+            display: block;
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(45, 80, 22, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--color-forest);
+            border: 1px solid rgba(45, 80, 22, 0.3);
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            text-align: center;
+            text-decoration: none;
+            -webkit-appearance: none;
+            -webkit-tap-highlight-color: rgba(45, 80, 22, 0.2);
+            position: relative;
+            z-index: 10;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: auto;
+        }
+
+        .gallery-btn::before {
+            content: '📸 ';
+        }
+
+        .gallery-btn:hover {
+            background: rgba(45, 80, 22, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 80, 22, 0.15);
+            border-color: rgba(45, 80, 22, 0.5);
+        }
+
+        .gallery-btn:active {
+            transform: translateY(0) scale(0.98);
+            background: rgba(45, 80, 22, 0.25);
+        }
+
+        /* Enhanced Gallery/Lightbox Styles */
+        .gallery-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-overlay.active {
+            display: flex;
+            opacity: 1;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-container {
+            width: 95%;
+            max-width: 1200px;
+            max-height: 95vh;
+            background: var(--color-white);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-overlay.active .gallery-container {
+            transform: scale(1);
+        }
+
+        .gallery-header {
+            background: var(--color-forest);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .gallery-header h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .gallery-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .gallery-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .gallery-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Main Photo Display */
+        .main-photo-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .main-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .main-photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8f5e9 0%, #d7ccc8 100%);
+            color: var(--color-earth);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .main-photo-placeholder .icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+
+        .photo-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .photo-nav:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .photo-nav.prev {
+            left: 20px;
+        }
+
+        .photo-nav.next {
+            right: 20px;
+        }
+
+        .photo-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .photo-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .photo-label.before {
+            background: #666;
+            color: white;
+        }
+
+        .photo-label.after {
+            background: var(--color-orange);
+            color: white;
+        }
+
+        /* Thumbnails Strip */
+        .thumbnails-strip {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 10px 5px;
+            margin-bottom: 30px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-orange) #ddd;
+        }
+
+        .thumbnails-strip::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .thumbnails-strip::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .thumbnails-strip::-webkit-scrollbar-thumb {
+            background: var(--color-orange);
+            border-radius: 4px;
+        }
+
+        .thumbnail {
+            flex-shrink: 0;
+            width: 120px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            background: #f0f0f0;
+        }
+
+        .thumbnail:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .thumbnail.active {
+            border-color: var(--color-orange);
+            box-shadow: 0 4px 15px rgba(210, 105, 30, 0.4);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            color: #666;
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .thumbnail-label {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .thumbnail-label.before {
+            background: #666;
+            color: white;
+        }
+
+        .thumbnail-label.after {
+            background: var(--color-orange);
+            color: white;
+        }
+
+        /* Gallery Details */
+        .gallery-details {
+            background: var(--color-sand);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .gallery-details h4 {
+            color: var(--color-forest);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gallery-details ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .gallery-details li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .gallery-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-orange);
+            font-weight: bold;
+        }
+
+        /* Project Navigation Dots */
+        .project-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .project-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .project-dot.active {
+            background: var(--color-orange);
+            transform: scale(1.3);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-container {
+                width: 100%;
+                height: 100%;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+
+            .main-photo-container {
+                height: 350px;
+            }
+
+            .photo-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .photo-nav.prev {
+                left: 10px;
+            }
+
+            .photo-nav.next {
+                right: 10px;
+            }
+
+            .thumbnail {
+                width: 100px;
+                height: 70px;
+            }
+
+            .gallery-content {
+                padding: 15px;
+            }
+
+            .gallery-btn {
+                padding: 18px 20px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Social & Contact Section */
+        .social-section {
+            background: var(--color-forest);
+            color: var(--color-white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .social-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .social-section > p {
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--color-white);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .contact-btn.instagram {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+        }
+
+        .contact-btn.facebook {
+            background: #1877F2;
+        }
+
+        .contact-btn.phone {
+            background: var(--color-earth);
+        }
+
+        .contact-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .contact-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* Location Section */
+        .location {
+            background: var(--color-white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .location-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .location h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-forest);
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .address-box {
+            background: var(--color-sand);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--color-orange);
+            text-align: left;
+        }
+
+        .address-box h3 {
+            color: var(--color-forest);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .address-box p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 5px;
+        }
+
+        .hours {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+            font-weight: 600;
+            color: var(--color-earth);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: var(--color-forest);
+            font-weight: 600;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-dark);
+            color: var(--color-white);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-closing {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-orange);
+            margin-bottom: 15px;
+        }
+
+        .footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .footer-heart {
+            color: #e74c3c;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .cta-button {
+                display: block;
+                margin: 10px auto;
+                width: 90%;
+            }
+            
+            .cta-secondary {
+                margin-left: auto;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-btn {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SEKCJA POWITALNA / HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✨ Specjaliści od Premium Camperizacji</div>
+            <h1>Witaj w Campero!</h1>
+            <p class="hero-subtitle">Przekształcamy Twój pojazd w wymarzony dom na kółkach</p>
+            <p class="hero-description">
+                W Campero zamieniamy busy, minibusey i autobusy w nowoczesne, funkcjonalne i unikalne kampery. 
+                Tworzymy przestrzenie, w których wolność spotyka się z komfortem, projektując każdy szczegół tak, 
+                aby Twoja kolejna przygoda zaczęła się od momentu przekręcenia kluczyka.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projekty" class="cta-button">Odkryj nasze projekty 🔧</a>
+                <a href="#kontakt" class="cta-button cta-secondary">Skontaktuj się teraz 📞</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SEKCJA PROJEKTÓW / NASZE PRACE -->
+    <section class="projects" id="projekty">
+        <div class="section-header">
+            <h2>Nasze Projekty</h2>
+            <p>Kliknij przycisk "Zobacz galerię" aby zobaczyć pełną galerię zdjęć PRZED i PO!</p>
+        </div>
+
+               <div class="projects-grid">
+            
+            <!-- Projekt 1 -->
+            <div class="project-card" data-project="0">
+                <div class="project-image">
+                    <img src="https://i.imgur.com/LRWWjST.jpeg" alt="Sprinter 4x4" style="width:100%;height:100%;object-fit:cover;">
+                    <div class="project-image-overlay">
+                        <span>📷 Sprinter 4x4 na górskiej drodze</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Off-Road Premium</span>
+                    <h3>Campero Urbano – Sprinter 4x4 </h3>
+                    <p>Mercedes Sprinter 4x4 przemieniony w bestię off-grid. Zobacz metamorfozę od pustego furgonu do luksusowego kampera.</p>
+                    <div class="project-features">
+                        <span class="feature-tag">☀️ Panele solarne</span>
+                        <span class="feature-tag">🚿 Prysznic zewnętrzny</span>
+                        <span class="feature-tag">❄️ Lodówka 12V</span>
+                    </div>
+                    <button class="gallery-btn" data-project="0" type="button">Zobacz galerię</button>
+                </div>
+            </div>
+
+            <!-- Projekt 2 -->
+            <div class="project-card" data-project="1">
+                <div class="project-image">
+                    <img src="https://i.imgur.com/LRWWjST.jpeg" alt="Autobus Szkolny" style="width:100%;height:100%;object-fit:cover;">
+                    <div class="project-image-overlay">
+                        <span>📷 Autobus szkolny przed transformacją</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Duża Rodzina</span>
+                    <h3>Campero Familia – Autobus Szkolny</h3>
+                    <p>Całkowita konwersja autobusu szkolnego w dom na kółkach dla 6 osób. Kliknij aby zobaczyć wnętrze!</p>
+                    <div class="project-features">
+                        <span class="feature-tag">🛏️ 6 łóżek</span>
+                        <span class="feature-tag">🚽 Pełna łazienka</span>
+                        <span class="feature-tag">📺 Smart TV</span>
+                    </div>
+                    <button class="gallery-btn" data-project="1" type="button">Zobacz galerię</button>
+                </div>
+            </div>
+
+            <!-- Projekt 3 -->
+            <div class="project-card" data-project="2">
+                <div class="project-image">
+                    <img src="https://i.imgur.com/LRWWjST.jpeg" alt="Mercedes Vito" style="width:100%;height:100%;object-fit:cover;">
+                    <div class="project-image-overlay">
+                        <span>📷 Mercedes Vito na plaży</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Kompaktowa Przygoda</span>
+                    <h3>Campero Adventure – Van Mercedes</h3>
+                    <p>Kompaktowa Vito w stylu surf. Zobacz jak zmaksymalizowaliśmy każdy milimetr przestrzeni.</p>
+                    <div class="project-features">
+                        <span class="feature-tag">🚴 Bagażnik rowerowy</span>
+                        <span class="feature-tag">🌲 Drewno odzyskane</span>
+                        <span class="feature-tag">🎒 Dużo miejsca</span>
+                    </div>
+                    <button class="gallery-btn" data-project="2" type="button">Zobacz galerię</button>
+                </div>
+            </div>
+
+            <!-- Projekt 4 -->
+            <div class="project-card" data-project="3">
+                <div class="project-image">
+                    <img src="https://i.imgur.com/LRWWjST.jpeg" alt="Iveco Lux" style="width:100%;height:100%;object-fit:cover;">
+                    <div class="project-image-overlay">
+                        <span>📷 Minibus Iveco premium</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Luksus i Komfort</span>
+                    <h3>Campero Lux – Minibus Iveco </h3>
+                    <p>Minibus executive przekształcony w 5-gwiazdkową suitę. Zobacz detale luksusowego wykończenia.</p>
+                    <div class="project-features">
+                        <span class="feature-tag">🍷 Zintegrowany bar</span>
+                        <span class="feature-tag">💎 Marmur/Premium</span>
+                        <span class="feature-tag">❄️ Klimatyzacja</span>
+                    </div>
+                    <button class="gallery-btn" data-project="3" type="button">Zobacz galerię</button>
+                </div>
+            </div>
+
+            <!-- Projekt 5 -->
+            <div class="project-card" data-project="4">
+                <div class="project-image">
+                    <img src="https://i.imgur.com/LRWWjST.jpeg" alt="Transit Office" style="width:100%;height:100%;object-fit:cover;">
+                    <div class="project-image-overlay">
+                        <span>📷 Transit Custom biuro mobilne</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Digital Nomad</span>
+                    <h3>Campero Office – Transit Custom </h3>
+                    <p>Mobilne biuro dla cyfrowego nomady. Zobacz stację roboczą i systemy IT.</p>
+                    <div class="project-features">
+                        <span class="feature-tag">💻 Pełne biuro</span>
+                        <span class="feature-tag">📶 5G/WiFi</span>
+                        <span class="feature-tag">🔋 600Ah Lit</span>
+                    </div>
+                    <button class="gallery-btn" data-project="4" type="button">Zobacz galerię</button>
+                </div>
+            </div>
+
+            <!-- Projekt 6 -->
+            <div class="project-card" data-project="5">
+                <div class="project-image">
+                    <img src="https://i.imgur.com/LRWWjST.jpeg" alt="VW T3" style="width:100%;height:100%;object-fit:cover;">
+                    <div class="project-image-overlay">
+                        <span>📷 VW T3 klasyk</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Odnowiona Klasyka</span>
+                    <h3>Campero Retro – VW T3 Restomod </h3>
+                    <p>Elektryczny klasyk z duszą vintage. Zobacz połączenie przeszłości z przyszłością.</p>
+                    <div class="project-features">
+                        <span class="feature-tag">⚡ Silnik elektryczny</span>
+                        <span class="feature-tag">🧵 Skóra rzemieślnicza</span>
+                        <span class="feature-tag">🎨 Design retro</span>
+                    </div>
+                    <button class="gallery-btn" data-project="5" type="button">Zobacz galerię</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY LIGHTBOX -->
+    <div class="gallery-overlay" id="galleryOverlay">
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <h3 id="galleryTitle">Tytuł Projektu</h3>
+                <button class="gallery-close" id="galleryCloseBtn" type="button">&times;</button>
+            </div>
+            <div class="gallery-content">
+                
+                <!-- Main Photo Display -->
+                <div class="main-photo-container">
+                    <span class="photo-label before" id="mainPhotoLabel">PRZED</span>
+                    <div class="main-photo-placeholder" id="mainPhotoDisplay">
+                        <span class="icon"></span>
+                        <span>Zdjęcie główne<br>Kliknij miniaturkę poniżej aby zmienić</span>
+                    </div>
+                    <button class="photo-nav prev" id="prevBtn" type="button">‹</button>
+                    <button class="photo-nav next" id="nextBtn" type="button">›</button>
+                    <span class="photo-counter" id="photoCounter">1 / 5</span>
+                </div>
+
+                <!-- Thumbnails Strip -->
+                <div class="thumbnails-strip" id="thumbnailsStrip">
+                    <!-- Dynamiczne miniatury -->
+                </div>
+
+                <!-- Details -->
+                <div class="gallery-details" id="galleryDetails">
+                    <!-- Dynamiczna zawartość -->
+                </div>
+
+                <!-- Project Navigation -->
+                <div class="project-nav" id="projectNav">
+                    <!-- Dynamiczne kropki projektów -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. SEKCJA SOCIAL MEDIA I KONTAKT -->
+    <section class="social-section" id="kontakt">
+        <h2>Połącz się z nami!</h2>
+        <p>Śledź nas, aby zobaczyć procesy, kulisy pracy i nowe realizacje. Jesteśmy tutaj, aby urzeczywistnić Twój projekt!</p>
+        
+        <div class="contact-buttons">
+            <a href="https://instagram.com/camperoofficial" class="contact-btn instagram" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                @camperoofficial
+            </a>
+            
+            <a href="https://facebook.com/camperocamperizacje" class="contact-btn facebook" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Campero Camperizacje
+            </a>
+            
+            <a href="tel:+48500123456" class="contact-btn phone">
+                <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.44-5.15-3.75-6.59-6.59l1.97-1.57c.27-.26.36-.65.25-1.01-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                +48 500 123 456
+            </a>
+            
+            <a href="https://wa.me/48500123456?text=Cześć!%20Chcę%20więcej%20informacji%20o%20camperizacji%20" class="contact-btn whatsapp" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                WhatsApp Bezpośrednio
+            </a>
+        </div>
+    </section>
+
+    <!-- 4. SEKCJA ADRES / LOKALIZACJA -->
+    <section class="location">
+        <div class="location-content">
+            <h2>📍 Gdzie nas znaleźć</h2>
+            
+            <div class="address-box">
+                <h3>Campero – Nasz Warsztat</h3>
+                <p><strong>Adres:</strong> ul. Lubelska 166, 22-100 Chełm, Polska</p>
+                <p><strong>Informacje:</strong> Warsztat zlokalizowany przy głównej trasie, łatwy dojazd z centrum Chełma</p>
+                <p><strong>Email:</strong> kontakt@campero.pl</p>
+                
+                <div class="hours">
+                    Godziny otwarcia: Poniedziałek – Piątek: 9:00 – 18:00
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div class="map-placeholder">
+                    🗺️ Wyszukaj na mapę Google:<br>
+                    <small>"Campero Chełm" lub<br>
+                    <a href="https://maps.app.goo.gl/GB5ibkNEboM38YNz8" target="_blank" style="color: var(--color-forest); text-decoration: underline; margin-top: 10px; display: inline-block;">Zobacz w Google Maps →</a></small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STOPKA / ZAKOŃCZENIE -->
+    <footer class="footer">
+        <div class="footer-closing">
+            Twoja przygoda zaczyna się tutaj z Campero!
+        </div>
+        <p>Wykonane z <span class="footer-heart">❤️</span> i pasją do drogi | © 2024 Campero Camperizacje</p>
+    </footer>
+
+    <script>
+        // Dane projektów z wieloma zdjęciami (PRZED i różne perspektywy PO)
+        const projectsData = [
+            {
+                title: "Campero Urbano – Sprinter 4x4",
+                photos: [
+                    { type: "before", label: "PRZED", desc: "Pusty furgon Mercedes Sprinter 4x4", img: "https://i.imgur.com/LRWWjST.jpeg" },
+                    { type: "after", label: "PO - Zewnętrze", desc: "Gotowy kamper w terenie", img: "https://i.imgur.com/LRWWjST.jpeg" },
+                    { type: "after", label: "PO - Kuchnia", desc: "Kuchnia indukcyjna i zabudowa", img: "https://i.imgur.com/LRWWjST.jpeg" },
+                    { type: "after", label: "PO - Sypialnia", desc: "Łóżko queen size z oświetleniem", img: "https://i.imgur.com/LRWWjST.jpeg" },
+                    { type: "after", label: "PO - Szczegóły", desc: "Panele solarne i system off-grid", img: "https://i.imgur.com/LRWWjST.jpeg" }
+                ],
+                details: [
+                    "Pełna kuchnia indukcyjna z piekarnikiem",
+                    "Łóżko queen size z podnoszonym stelażem hydraulicznym",
+                    "System solarny 400W z akumulatorem litowym 300Ah",
+                    "Prysznic zewnętrzny z podgrzewaczem wody",
+                    "Ogrzewanie postojowe Webasto",
+                    "System 4x4 z blokadą mostu"
+                ]
+            },
+            {
+                title: "Campero Familia – Autobus Szkolny",
+                photos: [
+                    { type: "before", label: "PRZED", desc: "Autobus szkolny Thomas 2008"},
+                    { type: "after", label: "PO - Zewnętrze", desc: "Przemalowany i gotowy do podróży", icon: "🎨" },
+                    { type: "after", label: "PO - Salon", desc: "Przestrzeń dzienna z kanapą", icon: "🛋️" },
+                    { type: "after", label: "PO - Kuchnia", desc: "Pełna kuchnia z piekarnikiem", icon: "👨‍🍳" },
+                    { type: "after", label: "PO - Łazienka", desc: "Prysznic i toaleta kasetowa", icon: "🚿" },
+                    { type: "after", label: "PO - Dzieci", desc: "Piętrowe łóżka dla dzieci", icon: "👶" }
+                ],
+                details: [
+                    "6 miejsc do jazdy z pasami bezpieczeństwa",
+                    "Pełna kuchnia z piekarnikiem i dużą lodówką",
+                    "Łazienka z toaletą kasetową i osobnym prysznicem",
+                    "Piętrowe łóżka dla dzieci z zabezpieczeniem",
+                    "Smart TV 32 cali z systemem audio",
+                    "Klimatyzacja dachowa i ogrzewanie gazowe"
+                ]
+            },
+            {
+                title: "Campero Adventure – Van Mercedes",
+                photos: [
+                    { type: "before", label: "PRZED", desc: "Mercedes Vito 2015"},
+                    { type: "after", label: "PO - Plaża", desc: "Na plaży o zachodzie słońca", icon: "🏖️" },
+                    { type: "after", label: "PO - Wnętrze", desc: "Ciepłe drewniane wykończenia", icon: "🌲" },
+                    { type: "after", label: "PO - Kuchnia", desc: "Wysuwna kuchnia gazowa", icon: "🔥" },
+                    { type: "after", label: "PO - Spanie", desc: "Łóżko konwertowalne w stół", icon: "🍽️" }
+                ],
+                details: [
+                    "Wykończenia z odzyskanego drewna tekowego",
+                    "Łóżko konwertowalne w stół jadalny (2w1)",
+                    "Wysuwna kuchnia z dwupalnikową kuchenką",
+                    "Bagażnik rowerowy na 3 rowery z tyłu",
+                    "Panel solarny 200W na dachu",
+                    "System audio JBL z subwooferem"
+                ]
+            },
+            {
+                title: "Campero Lux – Minibus Iveco",
+                photos: [
+                    { type: "before", label: "PRZED", desc: "Iveco Daily Executive", icon: "🚌" },
+                    { type: "after", label: "PO - Zewnętrze", desc: "Elegancka czarna karoseria", icon: "✨" },
+                    { type: "after", label: "PO - Salon", desc: "Skórzane kanapy i bar", icon: "🥂" },
+                    { type: "after", label: "PO - Łazienka", desc: "Marmurowa podłoga i prysznic", icon: "🛁" },
+                    { type: "after", label: "PO - Sypialnia", desc: "Łóżko king size z TV", icon: "👑" }
+                ],
+                details: [
+                    "Podłogi z litego dębu olejowanego",
+                    "Łazienka z marmurowymi płytkami i podgrzewaną podłogą",
+                    "Zintegrowany bar z lodówką na wino",
+                    "Niezależna klimatyzacja 24V",
+                    "Generator diesla 3kW (cichy)",
+                    "System kina domowego z projektorem"
+                ]
+            },
+            {
+                title: "Campero Office – Transit Custom",
+                photos: [
+                    { type: "before", label: "PRZED", desc: "Ford Transit Custom"},
+                    { type: "after", label: "PO - Biuro", desc: "Stacja robocza z monitorami", icon: "💻" },
+                    { type: "after", label: "PO - Krzesło", desc: "Fotel ergonomiczny z regulacją", icon: "🪑" },
+                    { type: "after", label: "PO - Sieć", desc: "Router 5G i antena dachowa", icon: "📡" },
+                    { type: "after", label: "PO - Relaks", desc: "Strefa chillout z kanapą", icon: "☕" }
+                ],
+                details: [
+                    "Ergonomiczna stacja robocza z 2 monitorami 24",
+                    "Internet 5G z anteną dachową i WiFi Mesh",
+                    "Bateria litowa 600Ah z szybkim ładowaniem",
+                    "Fotel biurowy z regulacją i podparciem lędźwi",
+                    "Drukarka laserowa i skaner dokumentów",
+                    "System audio immersyjny Dolby Atmos"
+                ]
+            },
+            {
+                title: "Campero Retro – VW T3 Restomod",
+                photos: [
+                    { type: "before", label: "PRZED", desc: "VW T3 1985"},
+                    { type: "after", label: "PO - Klasyczny", desc: "Oryginalny zielony kolor", icon: "🌈" },
+                    { type: "after", label: "PO - Wnętrze", desc: "Skórzane fotele vintage", icon: "🧵" },
+                    { type: "after", label: "PO - Deska", desc: "Retro deska rozdzielcza z nowymi wskaźnikami", icon: "⚡" },
+                    { type: "after", label: "PO - Baterie", desc: "Układ elektryczny i baterie", icon: "🔋" }
+                ],
+                details: [
+                    "Konwersja na napęd elektryczny (zasięg 300km)",
+                    "Skórzane wnętrze ręcznie robione na zamówienie",
+                    "Zachowany oryginalny design zewnętrzny",
+                    "Nowoczesny system off-grid 400W",
+                    "Podgrzewane fotele i kierownica",
+                    "System multimedialny ukryty w retro obudowie"
+                ]
+            }
+        ];
+
+        let currentProject = 0;
+        let currentPhoto = 0;
+        let scrollPosition = 0;
+
+        // Initialize everything when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gallery buttons - use click only (not touchstart to avoid double firing)
+            const galleryBtns = document.querySelectorAll('.gallery-btn');
+            galleryBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const projectIndex = parseInt(this.getAttribute('data-project'));
+                    openGallery(projectIndex);
+                });
+            });
+
+            // Close button
+            document.getElementById('galleryCloseBtn').addEventListener('click', closeGallery);
+
+            // Navigation buttons
+            document.getElementById('prevBtn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                changePhoto(-1);
+            });
+            document.getElementById('nextBtn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                changePhoto(1);
+            });
+
+            // Close on overlay click
+            document.getElementById('galleryOverlay').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeGallery();
+                }
+            });
+        });
+
+        function openGallery(projectIndex) {
+            currentProject = projectIndex;
+            currentPhoto = 0;
+            
+            // Save scroll position
+            scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+            
+            updateGallery();
+            
+            const overlay = document.getElementById('galleryOverlay');
+            overlay.classList.add('active');
+            document.body.classList.add('gallery-open');
+            
+            // Prevent background scrolling on mobile
+            document.body.style.top = `-${scrollPosition}px`;
+        }
+
+        function closeGallery() {
+            const overlay = document.getElementById('galleryOverlay');
+            overlay.classList.remove('active');
+            document.body.classList.remove('gallery-open');
+            
+            // Restore scroll position
+            document.body.style.top = '';
+            window.scrollTo(0, scrollPosition);
+        }
+
+       function updateGallery() {
+    const project = projectsData[currentProject];
+    const photo = project.photos[currentPhoto];
+    
+    // Tytuł
+    document.getElementById('galleryTitle').textContent = project.title;
+    
+    // Główne zdjęcie - CHECK if img exists, otherwise use icon
+    const mainDisplay = document.getElementById('mainPhotoDisplay');
+    const mainLabel = document.getElementById('mainPhotoLabel');
+    
+    mainLabel.textContent = photo.label;
+    mainLabel.className = `photo-label ${photo.type}`;
+    
+    // FIX: Check if photo has img property
+    if (photo.img && photo.img !== '') {
+        // Real photo
+        mainDisplay.innerHTML = `
+            <img src="https://i.imgur.com/LRWWjST.jpeg" alt="${photo.desc}" style="width:100%;height:100%;object-fit:contain;display:block;">
+        `;
+    } else if (photo.icon) {
+        // Emoji placeholder - REPLACED WITH REAL IMAGE
+        mainDisplay.innerHTML = `
+            <img src="https://i.imgur.com/LRWWjST.jpeg" alt="${photo.desc}" style="width:100%;height:100%;object-fit:contain;display:block;">
+        `;
+    } else {
+        // Fallback - REPLACED WITH REAL IMAGE
+        mainDisplay.innerHTML = `
+            <img src="https://i.imgur.com/LRWWjST.jpeg" alt="${photo.desc}" style="width:100%;height:100%;object-fit:contain;display:block;">
+        `;
+    }
+    
+    // Licznik
+    document.getElementById('photoCounter').textContent = `${currentPhoto + 1} / ${project.photos.length}`;
+    
+    // Miniatury - FIX here too
+    const thumbsContainer = document.getElementById('thumbnailsStrip');
+    thumbsContainer.innerHTML = project.photos.map((p, idx) => {
+        const isActive = idx === currentPhoto ? 'active' : '';
+        let thumbContent = '';
+        
+        if (p.img && p.img !== '') {
+            // Real photo thumbnail
+            thumbContent = `<img src="https://i.imgur.com/LRWWjST.jpeg" alt="${p.desc}" style="width:100%;height:100%;object-fit:contain;">`;
+        } else {
+            // Emoji placeholder - REPLACED WITH REAL IMAGE THUMBNAIL
+            thumbContent = `<img src="https://i.imgur.com/LRWWjST.jpeg" alt="${p.desc}" style="width:100%;height:100%;object-fit:contain;">`;
+        }
+        
+        return `
+            <div class="thumbnail ${isActive}" data-idx="${idx}">
+                ${thumbContent}
+                <span class="thumbnail-label ${p.type}">${p.type === 'before' ? 'PRZED' : 'PO'}</span>
+            </div>
+        `;
+    }).join('');
+    
+    // Add click listeners to thumbnails
+    thumbsContainer.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            selectPhoto(parseInt(this.getAttribute('data-idx')));
+        });
+    });
+    
+    // Szczegóły
+    const detailsList = project.details.map(d => `<li>${d}</li>`).join('');
+    document.getElementById('galleryDetails').innerHTML = `
+        <h4>🛠️ Wyposażenie i modyfikacje:</h4>
+        <ul>${detailsList}</ul>
+    `;
+    
+    // Nawigacja projektów
+    const navDots = projectsData.map((_, i) => 
+        `<div class="project-dot ${i === currentProject ? 'active' : ''}" data-idx="${i}"></div>`
+    ).join('');
+    document.getElementById('projectNav').innerHTML = navDots;
+    
+    // Add click listeners to dots
+    document.querySelectorAll('.project-dot').forEach(dot => {
+        dot.addEventListener('click', function() {
+            changeProject(parseInt(this.getAttribute('data-idx')));
+        });
+    });
+}
+
+        function selectPhoto(index) {
+            currentPhoto = index;
+            updateGallery();
+        }
+
+        function changePhoto(direction) {
+            const project = projectsData[currentProject];
+            currentPhoto += direction;
+            
+            if (currentPhoto < 0) currentPhoto = project.photos.length - 1;
+            if (currentPhoto >= project.photos.length) currentPhoto = 0;
+            
+            updateGallery();
+        }
+
+        function changeProject(index) {
+            currentProject = index;
+            currentPhoto = 0;
+            updateGallery();
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('galleryOverlay').classList.contains('active')) return;
+            
+            if (e.key === 'Escape') closeGallery();
+            if (e.key === 'ArrowLeft') changePhoto(-1);
+            if (e.key === 'ArrowRight') changePhoto(1);
+        });
+    </script>
+
+</body>
+</html>
